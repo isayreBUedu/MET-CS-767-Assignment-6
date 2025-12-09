@@ -1,0 +1,90 @@
+digraph BayesianNetwork {
+
+    // =========================================================
+    // Graph Settings for professional layout
+    // =========================================================
+    rankdir=TB;  // Top to Bottom layout
+
+    node [
+        shape=box,
+        style="filled,rounded",
+        fillcolor="#e0e0e0",
+        fontname="Helvetica"
+    ];
+
+    edge [
+        arrowhead=normal,
+        color="#333333"
+    ];
+
+    // =========================================================
+    // Define Node Rows (Ranks)
+    // =========================================================
+    {
+        rank=same;
+        age_group;
+        hypertension;
+        heart_disease;
+        glucose_cat;
+        smoking_status;
+        work_type;
+        bmi_cat;
+    }
+
+    {
+        rank=same;
+        Cardiovascular_Risk;
+        Lifestyle_Risk;
+    }
+
+    {
+        rank=same;
+        stroke;
+    }
+
+    // =========================================================
+    // Node Labels
+    // =========================================================
+
+    age_group         [label="Age Group"];
+    hypertension      [label="Hypertension"];
+    heart_disease     [label="Heart Disease"];
+    glucose_cat       [label="Glucose Category"];
+    smoking_status    [label="Smoking Status"];
+    work_type         [label="Work Type"];
+    bmi_cat           [label="BMI Category"];
+
+    Cardiovascular_Risk [
+        label="Cardiovascular Risk",
+        fillcolor="#ffcccb"
+    ];
+
+    Lifestyle_Risk [
+        label="Lifestyle Risk",
+        fillcolor="#ffcccb"
+    ];
+
+    stroke [
+        label="Stroke (Outcome)",
+        fillcolor="#c1ffba"
+    ];
+
+    // =========================================================
+    // Define Arrows (Edges)
+    // =========================================================
+
+    // Inputs -> Cardiovascular_Risk
+    age_group       -> Cardiovascular_Risk;
+    hypertension    -> Cardiovascular_Risk;
+    heart_disease   -> Cardiovascular_Risk;
+    glucose_cat     -> Cardiovascular_Risk;
+
+    // Inputs -> Lifestyle_Risk
+    smoking_status  -> Lifestyle_Risk;
+    work_type       -> Lifestyle_Risk;
+    bmi_cat         -> Lifestyle_Risk;
+
+    // Latent Risks -> Outcome
+    Cardiovascular_Risk -> stroke;
+    Lifestyle_Risk      -> stroke;
+}
